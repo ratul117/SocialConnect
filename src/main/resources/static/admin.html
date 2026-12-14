@@ -1,0 +1,1258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect - Admin Panel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --text: #172554;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --background: #f5f8ff;
+            --white: #ffffff;
+            --green: #059669;
+            --red: #dc2626;
+            --orange: #d97706;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #172554;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-label {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Layout */
+
+        .layout {
+            max-width: 1400px;
+            margin: auto;
+            padding: 32px 5%;
+            display: grid;
+            grid-template-columns: 225px minmax(0, 1fr);
+            gap: 25px;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px 15px;
+            height: fit-content;
+            position: sticky;
+            top: 95px;
+        }
+
+        .sidebar-heading {
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 5px 10px 15px;
+            text-transform: uppercase;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 12px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .side-link:hover,
+        .side-link.selected {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .side-icon {
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid var(--border);
+            margin-top: 18px;
+            padding-top: 16px;
+        }
+
+        /* Main content */
+
+        .main {
+            min-width: 0;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .refresh-buttons {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 15px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-light {
+            background: white;
+            color: #475569;
+            border: 1px solid var(--border);
+        }
+
+        .btn-light:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Access status */
+
+        .access-status {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 14px 17px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 22px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #94a3b8;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .status-dot.success {
+            background: var(--green);
+        }
+
+        .status-dot.error {
+            background: var(--red);
+        }
+
+        /* Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 19px;
+            box-shadow: 0 5px 20px rgba(15,23,42,0.025);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .icon-blue { background: #eff6ff; }
+        .icon-green { background: #ecfdf5; }
+        .icon-orange { background: #fff7ed; }
+        .icon-purple { background: #f5f3ff; }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* User panel */
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(15,23,42,0.025);
+        }
+
+        .panel-header {
+            padding: 21px 23px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title h2 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .panel-title p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .user-tools {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 220px;
+            padding: 10px 13px 10px 34px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 11px;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+        }
+
+        .search-symbol {
+            position: absolute;
+            left: 11px;
+            top: 9px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        select {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            background: white;
+            font-family: inherit;
+            color: #475569;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* Table */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 780px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8faff;
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 9px;
+            letter-spacing: 0.8px;
+            font-weight: 800;
+            text-align: left;
+            padding: 15px 18px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #edf1f7;
+            font-size: 11px;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #fafcff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .user-id {
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .user-name {
+            color: #172554;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .user-email {
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        .role-badge,
+        .status-badge {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .role-admin {
+            color: #6d28d9;
+            background: #f5f3ff;
+        }
+
+        .role-user {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .status-active {
+            color: #047857;
+            background: #ecfdf5;
+        }
+
+        .status-blocked {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .block-btn {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .block-btn:hover:not(:disabled) {
+            background: #ffedd5;
+        }
+
+        .unblock-btn {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .unblock-btn:hover:not(:disabled) {
+            background: #d1fae5;
+        }
+
+        .delete-btn {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .delete-btn:hover:not(:disabled) {
+            background: #fee2e2;
+        }
+
+        .protected {
+            color: #7c3aed;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* Message */
+
+        #message {
+            padding: 12px 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        .message-success { color: var(--green) !important; }
+        .message-error { color: var(--red) !important; }
+
+        .empty-state {
+            padding: 45px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .layout {
+                grid-template-columns: 190px minmax(0, 1fr);
+                padding-left: 3%;
+                padding-right: 3%;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                display: block;
+                padding: 22px 15px;
+            }
+
+            .sidebar {
+                position: static;
+                margin-bottom: 22px;
+                padding: 12px;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                overflow-x: auto;
+            }
+
+            .sidebar-heading,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .side-link {
+                flex-shrink: 0;
+                margin: 0;
+                padding: 11px;
+            }
+
+            .side-link span:last-child {
+                display: none;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .panel-header {
+                align-items: flex-start;
+            }
+
+            .user-tools {
+                width: 100%;
+            }
+
+            .search-box {
+                flex: 1;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 15px;
+                height: 65px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .admin-label {
+                display: none;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-number {
+                font-size: 23px;
+            }
+
+            .refresh-buttons {
+                width: 100%;
+            }
+
+            .refresh-buttons button {
+                flex: 1;
+            }
+
+            .page-heading {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">SocialConnect<span>.</span></div>
+
+        <div class="nav-right">
+            <span class="admin-label">ADMIN PANEL</span>
+            <a href="feed.html" class="nav-link">← Back to Feed</a>
+        </div>
+    </nav>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-heading">Administration</div>
+
+            <a href="#overview" class="side-link selected">
+                <span class="side-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#users" class="side-link">
+                <span class="side-icon">👥</span>
+                <span>User Management</span>
+            </a>
+
+            <a href="feed.html" class="side-link">
+                <span class="side-icon">🏠</span>
+                <span>Back to Website</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="profile.html" class="side-link">
+                    <span class="side-icon">👤</span>
+                    <span>My Profile</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Main -->
+
+        <main class="main">
+
+            <section class="page-heading" id="overview">
+
+                <div>
+                    <div class="eyebrow">Administration Center</div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your platform, monitor users and maintain your community.</p>
+                </div>
+
+                <div class="refresh-buttons">
+                    <button class="btn btn-light" onclick="loadDashboard()">
+                        ↻ Refresh Dashboard
+                    </button>
+
+                    <button class="btn btn-primary" onclick="loadUsers()">
+                        ↻ Refresh Users
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Access Status -->
+
+            <div class="access-status">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="dashboardStatus">Checking admin access...</span>
+            </div>
+
+            <!-- Statistics -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-blue">👥</div>
+                    </div>
+                    <div class="stat-number" id="totalUsers">--</div>
+                    <div class="stat-label">Total Registered Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-green">✓</div>
+                    </div>
+                    <div class="stat-number" id="activeUsers">--</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-orange">🚫</div>
+                    </div>
+                    <div class="stat-number" id="blockedUsers">--</div>
+                    <div class="stat-label">Blocked Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-purple">🛡️</div>
+                    </div>
+                    <div class="stat-number" id="adminUsers">--</div>
+                    <div class="stat-label">Administrators</div>
+                </div>
+
+            </section>
+
+            <!-- User Management -->
+
+            <section class="panel" id="users">
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+                        <h2>Registered Users</h2>
+                        <p>View and manage all platform accounts</p>
+                    </div>
+
+                    <div class="user-tools">
+
+                        <div class="search-box">
+                            <span class="search-symbol">⌕</span>
+                            <input
+                                type="text"
+                                id="userSearch"
+                                placeholder="Search username or email..."
+                                oninput="renderUsers()">
+                        </div>
+
+                        <select id="statusFilter" onchange="renderUsers()">
+                            <option value="all">All Users</option>
+                            <option value="active">Active</option>
+                            <option value="blocked">Blocked</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Loading users...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <div id="message" aria-live="polite">
+                    Welcome to SocialConnect Administration.
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer class="footer">
+        © 2026 SocialConnect. Administration Panel.
+    </footer>
+
+<script>
+    const token = sessionStorage.getItem("token");
+
+    let allUsers = [];
+
+    if (!token) {
+        window.location.href = "login.html";
+    }
+
+    // API helper
+
+    async function api(url, options = {}) {
+        const response = await fetch(url, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token,
+                ...(options.headers || {})
+            }
+        });
+
+        const text = await response.text();
+
+        let data;
+
+        try {
+            data = text ? JSON.parse(text) : null;
+        } catch {
+            data = text;
+        }
+
+        if (!response.ok) {
+
+            if (response.status === 403) {
+                throw new Error(
+                    "Access denied. Only an administrator can use this page."
+                );
+            }
+
+            if (response.status === 401) {
+                sessionStorage.removeItem("token");
+                sessionStorage.removeItem("email");
+
+                window.location.href = "login.html";
+
+                throw new Error("Session expired. Please login again.");
+            }
+
+            throw new Error(
+                typeof data === "string"
+                    ? data
+                    : data?.message || "Request failed: " + response.status
+            );
+        }
+
+        return data;
+    }
+
+    // Message helper
+
+    function setMessage(message, type = "") {
+        const element = document.getElementById("message");
+
+        element.textContent = message;
+        element.className = type ? "message-" + type : "";
+    }
+
+    // Dashboard
+
+    async function loadDashboard() {
+
+        const status = document.getElementById("dashboardStatus");
+        const dot = document.getElementById("statusDot");
+
+        status.textContent = "Checking admin access...";
+        dot.className = "status-dot";
+
+        try {
+            const result = await api("/api/admin/dashboard");
+
+            status.textContent =
+                result?.message ||
+                "Admin dashboard connected successfully.";
+
+            dot.className = "status-dot success";
+
+        } catch (error) {
+            status.textContent = error.message;
+            dot.className = "status-dot error";
+
+            if (error.message.includes("Access denied")) {
+                document.getElementById("usersTable").innerHTML =
+                    '<tr><td colspan="5" class="empty-state">Administrator access required.</td></tr>';
+            }
+        }
+    }
+
+    // Load users
+
+    async function loadUsers() {
+
+        const table = document.getElementById("usersTable");
+
+        table.innerHTML =
+            '<tr><td colspan="5" class="empty-state">Loading users...</td></tr>';
+
+        try {
+            const users = await api("/api/admin/users");
+
+            if (!Array.isArray(users)) {
+                throw new Error("Unexpected users response.");
+            }
+
+            allUsers = users;
+
+            updateStatistics();
+            renderUsers();
+
+            setMessage("Users loaded successfully.", "success");
+
+        } catch (error) {
+
+            allUsers = [];
+            updateStatistics();
+
+            table.innerHTML = "";
+
+            const row = document.createElement("tr");
+            const td = document.createElement("td");
+
+            td.colSpan = 5;
+            td.className = "empty-state";
+            td.textContent = error.message;
+
+            row.appendChild(td);
+            table.appendChild(row);
+
+            setMessage(error.message, "error");
+        }
+    }
+
+    // Statistics
+
+    function updateStatistics() {
+
+        const total = allUsers.length;
+
+        const blocked = allUsers.filter(user =>
+            user.blocked === true
+        ).length;
+
+        const admins = allUsers.filter(user =>
+            String(user.role || "").toUpperCase().includes("ADMIN")
+        ).length;
+
+        const active = total - blocked;
+
+        document.getElementById("totalUsers").textContent = total;
+        document.getElementById("activeUsers").textContent = active;
+        document.getElementById("blockedUsers").textContent = blocked;
+        document.getElementById("adminUsers").textContent = admins;
+    }
+
+    // Render users with search and filter
+
+    function renderUsers() {
+
+        const table = document.getElementById("usersTable");
+
+        const search = document.getElementById("userSearch")
+            .value.trim().toLowerCase();
+
+        const filter = document.getElementById("statusFilter").value;
+
+        table.innerHTML = "";
+
+        const filteredUsers = allUsers.filter(user => {
+
+            const username = String(user.username || "").toLowerCase();
+            const email = String(user.email || "").toLowerCase();
+
+            const matchesSearch =
+                username.includes(search) || email.includes(search);
+
+            const matchesFilter =
+                filter === "all" ||
+                (filter === "blocked" && user.blocked === true) ||
+                (filter === "active" && user.blocked !== true);
+
+            return matchesSearch && matchesFilter;
+        });
+
+        if (filteredUsers.length === 0) {
+
+            const row = document.createElement("tr");
+            const td = document.createElement("td");
+
+            td.colSpan = 5;
+            td.className = "empty-state";
+            td.textContent = allUsers.length === 0
+                ? "No users found."
+                : "No matching users found.";
+
+            row.appendChild(td);
+            table.appendChild(row);
+
+            return;
+        }
+
+        filteredUsers.forEach(user => {
+
+            const row = document.createElement("tr");
+
+            function createCell(value) {
+                const td = document.createElement("td");
+                td.textContent = value ?? "";
+                return td;
+            }
+
+            // ID
+
+            const idCell = createCell("#" + user.id);
+            idCell.className = "user-id";
+
+            // User information
+
+            const userCell = document.createElement("td");
+
+            const username = document.createElement("div");
+            username.className = "user-name";
+            username.textContent = user.username || "Unknown User";
+
+            const email = document.createElement("div");
+            email.className = "user-email";
+            email.textContent = user.email || "";
+
+            userCell.append(username, email);
+
+            // Role
+
+            const roleCell = document.createElement("td");
+
+            const roleBadge = document.createElement("span");
+
+            const isAdmin =
+                String(user.role || "").toUpperCase().includes("ADMIN");
+
+            roleBadge.className =
+                "role-badge " + (isAdmin ? "role-admin" : "role-user");
+
+            roleBadge.textContent = user.role || "USER";
+
+            roleCell.appendChild(roleBadge);
+
+            // Status
+
+            const statusCell = document.createElement("td");
+
+            const statusBadge = document.createElement("span");
+
+            statusBadge.className =
+                "status-badge " +
+                (user.blocked ? "status-blocked" : "status-active");
+
+            statusBadge.textContent =
+                user.blocked ? "Blocked" : "Active";
+
+            statusCell.appendChild(statusBadge);
+
+            // Actions
+
+            const actionCell = document.createElement("td");
+
+            if (isAdmin) {
+
+                const protectedLabel = document.createElement("span");
+                protectedLabel.className = "protected";
+                protectedLabel.textContent = "🛡 Protected Admin";
+
+                actionCell.appendChild(protectedLabel);
+
+            } else {
+
+                const actions = document.createElement("div");
+                actions.className = "action-buttons";
+
+                const blockButton = document.createElement("button");
+
+                blockButton.className = user.blocked
+                    ? "action-btn unblock-btn"
+                    : "action-btn block-btn";
+
+                blockButton.textContent = user.blocked
+                    ? "Unblock"
+                    : "Block";
+
+                blockButton.onclick = () => {
+                    if (user.blocked) {
+                        unblockUser(user.id);
+                    } else {
+                        blockUser(user.id);
+                    }
+                };
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.className = "action-btn delete-btn";
+                deleteButton.textContent = "Delete";
+
+                deleteButton.onclick = () => deleteUser(user.id);
+
+                actions.append(blockButton, deleteButton);
+
+                actionCell.appendChild(actions);
+            }
+
+            row.append(
+                idCell,
+                userCell,
+                roleCell,
+                statusCell,
+                actionCell
+            );
+
+            table.appendChild(row);
+        });
+    }
+
+    // Block user
+
+    async function blockUser(id) {
+
+        if (!confirm("Are you sure you want to block this user?")) {
+            return;
+        }
+
+        try {
+            await api("/api/admin/users/" + id + "/block", {
+                method: "PUT"
+            });
+
+            setMessage("User blocked successfully.", "success");
+
+            await loadUsers();
+
+        } catch (error) {
+            setMessage(error.message, "error");
+            alert(error.message);
+        }
+    }
+
+    // Unblock user
+
+    async function unblockUser(id) {
+
+        if (!confirm("Unblock this user?")) {
+            return;
+        }
+
+        try {
+            await api("/api/admin/users/" + id + "/unblock", {
+                method: "PUT"
+            });
+
+            setMessage("User unblocked successfully.", "success");
+
+            await loadUsers();
+
+        } catch (error) {
+            setMessage(error.message, "error");
+            alert(error.message);
+        }
+    }
+
+    // Delete user
+
+    async function deleteUser(id) {
+
+        if (!confirm(
+            "Are you sure you want to permanently delete this user?"
+        )) {
+            return;
+        }
+
+        try {
+            await api("/api/admin/users/" + id, {
+                method: "DELETE"
+            });
+
+            setMessage("User deleted successfully.", "success");
+
+            await loadUsers();
+
+        } catch (error) {
+            setMessage(error.message, "error");
+            alert(error.message);
+        }
+    }
+
+    // Initial loading
+
+    loadDashboard();
+    loadUsers();
+
+</script>
+
+</body>
+</html>

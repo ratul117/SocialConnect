@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialConnect - My Profile</title>
+
+<style>
+:root {
+    --bg: #080d1b;
+    --card: #111a2e;
+    --card2: #17233b;
+    --border: #263653;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --purple: #a78bfa;
+    --primary: #7c3aed;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 0%, rgba(124,58,237,.15), transparent 40%),
+        radial-gradient(ellipse at 90% 20%, rgba(59,130,246,.10), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+nav {
+    min-height: 72px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(17,26,46,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 15px;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    background: linear-gradient(90deg,#a78bfa,#60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--purple);
+}
+
+.logout-btn {
+    background: rgba(251,113,133,.13);
+    color: #fb7185;
+    border: 1px solid rgba(251,113,133,.2);
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    font-size: 29px;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* COMMON CARD */
+
+.box {
+    background: linear-gradient(145deg,#151e32,#101827);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 23px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.20);
+    overflow: hidden;
+}
+
+/* PROFILE COVER */
+
+.profile-cover {
+    height: 210px;
+    background:
+        radial-gradient(circle at 75% 25%,rgba(255,255,255,.22),transparent 25%),
+        radial-gradient(circle at 15% 100%,rgba(168,85,247,.5),transparent 35%),
+        linear-gradient(120deg,#312e81,#6d28d9 50%,#2563eb);
+    position: relative;
+}
+
+.cover-label {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* PROFILE MAIN */
+
+.profile-main {
+    padding: 0 30px 25px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.profile-identity {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    margin-top: -55px;
+    position: relative;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid var(--card);
+    background: linear-gradient(135deg,#7c3aed,#2563eb);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 800;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.identity-info {
+    padding-bottom: 9px;
+    min-width: 0;
+}
+
+.member-badge {
+    display: inline-block;
+    background: rgba(139,92,246,.18);
+    color: #c4b5fd;
+    border: 1px solid rgba(167,139,250,.25);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.identity-info h2 {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.identity-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.profile-actions a {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(120deg,#7c3aed,#4f46e5);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.profile-actions a:hover {
+    transform: translateY(-2px);
+}
+
+.profile-actions .secondary-link {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: #c4b5fd;
+}
+
+/* FOLLOW STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+    padding: 22px 30px 25px;
+    border-top: 1px solid var(--border);
+}
+
+.stat {
+    background: var(--card2);
+    border: 1px solid #334155;
+    padding: 19px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #312e81;
+    color: #c4b5fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.stat strong {
+    display: block;
+    color: #c4b5fd;
+    font-size: 23px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SECTION */
+
+.section-heading {
+    padding: 23px 25px 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.section-body {
+    padding: 23px 25px;
+}
+
+/* ABOUT */
+
+.about-content {
+    padding: 22px 25px;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.about-empty {
+    color: #64748b;
+    font-style: italic;
+}
+
+/* POSTS */
+
+.posts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.posts-count {
+    background: rgba(139,92,246,.18);
+    color: #c4b5fd;
+    border: 1px solid #51418a;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.posts-grid {
+    padding: 22px 25px;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.post-card {
+    background: #0d1729;
+    border: 1px solid #29364d;
+    border-radius: 13px;
+    padding: 18px;
+    min-width: 0;
+    transition: .2s;
+}
+
+.post-card:hover {
+    border-color: #8b5cf6;
+    transform: translateY(-2px);
+}
+
+.post-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.post-author {
+    color: #c4b5fd;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.post-date {
+    color: #64748b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.post-content {
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-footer {
+    border-top: 1px solid #29364d;
+    margin-top: 16px;
+    padding-top: 12px;
+}
+
+.post-footer a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.post-footer a:hover {
+    color: #c4b5fd;
+}
+
+.empty-posts {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 40px 15px;
+    color: var(--muted);
+}
+
+.empty-posts .empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.empty-posts h4 {
+    color: #e2e8f0;
+    margin-bottom: 7px;
+}
+
+.empty-posts p {
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+    nav {
+        padding: 14px 18px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 17px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .container {
+        margin: 23px auto;
+        padding: 0 13px;
+    }
+
+    .profile-cover {
+        height: 150px;
+    }
+
+    .profile-main {
+        padding: 0 18px 20px;
+    }
+
+    .profile-identity {
+        gap: 10px;
+    }
+
+    .avatar {
+        width: 85px;
+        height: 85px;
+        font-size: 29px;
+    }
+
+    .identity-info h2 {
+        font-size: 17px;
+    }
+
+    .identity-info p {
+        font-size: 11px;
+    }
+
+    .profile-actions {
+        width: 100%;
+    }
+
+    .profile-actions a {
+        flex: 1;
+        text-align: center;
+    }
+
+    .stats {
+        padding: 18px;
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+
+    .section-heading,
+    .section-body,
+    .about-content {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+}
+
+@media(max-width:390px) {
+    .profile-identity {
+        align-items: center;
+        margin-top: -30px;
+    }
+
+    .avatar {
+        width: 68px;
+        height: 68px;
+        font-size: 23px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+    <a href="feed.html" class="logo">SocialConnect</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="feed.html">Feed</a>
+        <a href="explore.html">Explore</a>
+        <a href="profile.html" class="active">Profile</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="settings.html">Settings</a>
+        <a href="admin.html">Admin</a>
+        <button class="logout-btn" onclick="logout()">Logout ↗</button>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>My Profile</h1>
+        <p>Your identity, your community, your stories.</p>
+    </div>
+
+    <!-- PROFILE HEADER -->
+
+    <section class="box">
+
+        <div class="profile-cover">
+            <span class="cover-label">SOCIALCONNECT MEMBER</span>
+        </div>
+
+        <div class="profile-main">
+
+            <div class="profile-identity">
+
+                <div class="avatar" id="profileAvatar">
+
+                    <span id="profileAvatarInitial">U</span>
+
+                    <img id="profileAvatarImage"
+                         alt="Profile picture"
+                         hidden>
+
+                </div>
+
+                <div class="identity-info">
+
+                    <span class="member-badge">
+                        ✦ Community Member
+                    </span>
+
+                    <h2 id="username">Loading...</h2>
+
+                    <p id="email">Loading...</p>
+
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <a href="settings.html">
+                    ✏ Edit Profile
+                </a>
+
+                <a href="explore.html" class="secondary-link">
+                    🔎 Discover People
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- FOLLOW STATS -->
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div class="stat-icon">👥</div>
+
+                <div>
+                    <strong id="myFollowers">0</strong>
+                    <span>Followers</span>
+                </div>
+
+            </div>
+
+            <div class="stat">
+
+                <div class="stat-icon">🔗</div>
+
+                <div>
+                    <strong id="myFollowing">0</strong>
+                    <span>Following</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT ME -->
+
+    <section class="box">
+
+        <div class="section-heading">
+
+            <h3>✦ About Me</h3>
+
+            <p>A little introduction about this member.</p>
+
+        </div>
+
+        <div class="about-content" id="profileBio">
+            <span class="about-empty">Loading bio...</span>
+        </div>
+
+    </section>
+
+    <!-- MY POSTS -->
+
+    <section class="box">
+
+        <div class="section-heading">
+
+            <div class="posts-header">
+
+                <div>
+                    <h3>✦ My Posts</h3>
+                    <p>Your latest stories and updates.</p>
+                </div>
+
+                <span class="posts-count" id="postsCount">
+                    0 Posts
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="posts-grid" id="myPostsGrid">
+
+            <div class="empty-posts">
+                <div class="empty-icon">⌛</div>
+                <h4>Loading posts...</h4>
+                <p>Please wait.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        © 2026 SocialConnect. All rights reserved.
+    </div>
+
+</div>
+
+<script>
+
+const token = sessionStorage.getItem("token");
+const myEmail = sessionStorage.getItem("email");
+
+if (!token) {
+    window.location.href = "login.html";
+}
+
+
+// COMMON API FUNCTION
+
+async function api(url, options = {}) {
+
+    const response = await fetch(url, {
+        ...options,
+
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+            ...(options.headers || {})
+        }
+    });
+
+    const text = await response.text();
+
+    let data;
+
+    try {
+        data = text ? JSON.parse(text) : null;
+    } catch {
+        data = text;
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            typeof data === "string"
+                ? data
+                : data?.message || "Request failed: " + response.status
+        );
+    }
+
+    return data;
+}
+
+
+// LOAD MY PROFILE
+
+async function loadProfile() {
+
+    try {
+
+        const profile = await api("/api/users/profile");
+
+        const username = profile.username || "User";
+        const profileEmail = profile.email || myEmail || "";
+
+        document.getElementById("username").textContent =
+            username;
+
+        document.getElementById("email").textContent =
+            profileEmail;
+
+        const bioElement =
+            document.getElementById("profileBio");
+
+        bioElement.textContent =
+            profile.bio || "No bio added yet.";
+
+        if (!profile.bio) {
+            bioElement.classList.add("about-empty");
+        } else {
+            bioElement.classList.remove("about-empty");
+        }
+
+        const avatarImage =
+            document.getElementById("profileAvatarImage");
+
+        const avatarInitial =
+            document.getElementById("profileAvatarInitial");
+
+        if (profile.profilePictureUrl) {
+
+            avatarImage.src =
+                profile.profilePictureUrl + "?t=" + Date.now();
+
+            avatarImage.hidden = false;
+            avatarInitial.hidden = true;
+
+        } else {
+
+            avatarImage.removeAttribute("src");
+            avatarImage.hidden = true;
+
+            avatarInitial.hidden = false;
+
+            avatarInitial.textContent =
+                username.charAt(0).toUpperCase();
+        }
+
+        await loadMyFollowCounts();
+
+    } catch (error) {
+
+        document.getElementById("username").textContent =
+            "Could not load profile";
+
+        document.getElementById("email").textContent =
+            error.message;
+
+        console.error(error);
+    }
+}
+
+
+// LOAD FOLLOWERS AND FOLLOWING COUNT
+
+async function loadMyFollowCounts() {
+
+    if (!myEmail) return;
+
+    try {
+
+        const encodedEmail = encodeURIComponent(myEmail);
+
+        const followers = await api(
+            "/api/users/" + encodedEmail + "/followers/count"
+        );
+
+        const following = await api(
+            "/api/users/" + encodedEmail + "/following/count"
+        );
+
+        document.getElementById("myFollowers").textContent =
+            followers.count ??
+            followers.followersCount ??
+            followers;
+
+        document.getElementById("myFollowing").textContent =
+            following.count ??
+            following.followingCount ??
+            following;
+
+    } catch (error) {
+
+        console.error("Could not load follow counts:", error);
+    }
+}
+
+
+// LOAD MY POSTS
+
+async function loadMyPosts() {
+
+    const grid = document.getElementById("myPostsGrid");
+
+    const count = document.getElementById("postsCount");
+
+    try {
+
+        const posts = await api("/api/posts");
+
+        if (!Array.isArray(posts)) {
+            throw new Error("Unexpected posts response.");
+        }
+
+        const myPosts = posts.filter(post =>
+            (post.authorEmail || "").toLowerCase() ===
+            (myEmail || "").toLowerCase()
+        );
+
+        myPosts.sort((a,b) =>
+            new Date(b.createdAt || 0) -
+            new Date(a.createdAt || 0)
+        );
+
+        count.textContent = myPosts.length + " Posts";
+
+        grid.innerHTML = "";
+
+        if (myPosts.length === 0) {
+
+            grid.innerHTML = `
+                <div class="empty-posts">
+
+                    <div class="empty-icon">✦</div>
+
+                    <h4>No posts yet</h4>
+
+                    <p>
+                        Your posts will appear here when
+                        you share something on the Feed.
+                    </p>
+
+                </div>
+            `;
+
+            return;
+        }
+
+        myPosts.forEach(post => {
+
+            const card = document.createElement("article");
+
+            card.className = "post-card";
+
+            const top = document.createElement("div");
+
+            top.className = "post-top";
+
+            const author = document.createElement("span");
+
+            author.className = "post-author";
+
+            author.textContent = post.authorEmail || "You";
+
+            const date = document.createElement("span");
+
+            date.className = "post-date";
+
+            if (post.createdAt) {
+
+                const parsedDate = new Date(post.createdAt);
+
+                date.textContent = isNaN(parsedDate.getTime())
+                    ? ""
+                    : parsedDate.toLocaleDateString();
+            }
+
+            top.append(author,date);
+
+            const content = document.createElement("div");
+
+            content.className = "post-content";
+
+            content.textContent = post.content || "";
+
+            const footer = document.createElement("div");
+
+            footer.className = "post-footer";
+
+            const commentsLink = document.createElement("a");
+
+            commentsLink.href =
+                "comments.html?postId=" +
+                encodeURIComponent(post.id);
+
+            commentsLink.textContent = "View Comments →";
+
+            footer.appendChild(commentsLink);
+
+            card.append(top,content,footer);
+
+            grid.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        count.textContent = "Unavailable";
+
+        grid.innerHTML = "";
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-posts";
+
+        const heading = document.createElement("h4");
+
+        heading.textContent = "Could not load posts";
+
+        const description = document.createElement("p");
+
+        description.textContent = error.message;
+
+        empty.append(heading,description);
+
+        grid.appendChild(empty);
+
+        console.error("Posts loading error:",error);
+    }
+}
+
+
+// LOGOUT
+
+function logout() {
+
+    sessionStorage.removeItem("token");
+
+    sessionStorage.removeItem("email");
+
+    window.location.href = "login.html";
+}
+
+
+// INITIAL LOAD
+
+loadProfile();
+
+loadMyPosts();
+
+</script>
+
+</body>
+</html>

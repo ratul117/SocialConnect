@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialConnect - Settings</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+    --bg: #080d1b;
+    --card: #111a2e;
+    --card2: #17223a;
+    --border: #26334f;
+    --text: #f1f5ff;
+    --muted: #9ba9c4;
+    --purple: #8b5cf6;
+    --blue: #4776e6;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.navbar {
+    width: 100%;
+    min-height: 68px;
+    background: #0d1528;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #8b5cf6, #4776e6);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.logout {
+    background: #ef4444;
+    color: white !important;
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.profile-picture-area {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    font-weight: bold;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+input,
+textarea {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 17px;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--purple);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 18px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.primary {
+    background: linear-gradient(90deg, var(--purple), var(--blue));
+}
+
+.secondary {
+    background: #26334f;
+}
+
+.danger {
+    background: var(--danger);
+}
+
+.message {
+    margin-top: 13px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.success-text {
+    color: var(--success);
+}
+
+.error-text {
+    color: #f87171;
+}
+
+.account-email {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 22px 0;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">SocialConnect</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="feed.html">Feed</a>
+        <a href="explore.html">Explore</a>
+        <a href="profile.html">Profile</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="settings.html" class="active">Settings</a>
+        <a href="#" class="logout" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Settings</h1>
+        <p>Manage your profile and account security.</p>
+    </div>
+
+    <!-- PROFILE INFORMATION -->
+    <section class="card">
+        <h2>Profile Information</h2>
+        <p class="description">Update your profile picture, username and bio.</p>
+
+        <div class="profile-picture-area">
+            <div class="avatar" id="avatar">U</div>
+
+            <div class="upload-info">
+                <p id="pictureInfo">JPG, PNG or WebP. Maximum size 5 MB.</p>
+
+                <input
+                    type="file"
+                    id="pictureFile"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+                <button class="btn primary" onclick="uploadPicture()">
+                    Upload Picture
+                </button>
+
+                <div class="message" id="pictureMessage"></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <form id="profileForm">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <label for="bio">Bio</label>
+            <textarea
+                id="bio"
+                maxlength="500"
+                placeholder="Write something about yourself..."
+            ></textarea>
+
+            <button type="submit" class="btn primary">
+                Save Profile Changes
+            </button>
+
+            <div class="message" id="profileMessage"></div>
+        </form>
+    </section>
+
+    <!-- ACCOUNT SECURITY -->
+    <section class="card">
+        <h2>Account Security</h2>
+        <p class="description">Change your account password.</p>
+
+        <form id="passwordForm">
+            <label for="oldPassword">Current Password</label>
+            <input
+                type="password"
+                id="oldPassword"
+                placeholder="Enter current password"
+                required
+            >
+
+            <label for="newPassword">New Password</label>
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="Enter new password"
+                required
+            >
+
+            <label for="confirmPassword">Confirm New Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm new password"
+                required
+            >
+
+            <button type="submit" class="btn primary">
+                Change Password
+            </button>
+
+            <div class="message" id="passwordMessage"></div>
+        </form>
+    </section>
+
+    <!-- ACCOUNT DETAILS -->
+    <section class="card">
+        <h2>Account Details</h2>
+        <p class="description">Your registered account information.</p>
+
+        <label>Email Address</label>
+        <p class="account-email" id="accountEmail">Loading...</p>
+    </section>
+
+</main>
+
+<script>
+const token = sessionStorage.getItem("token");
+const myEmail = sessionStorage.getItem("email");
+
+if (!token || !myEmail) {
+    window.location.href = "login.html";
+}
+
+const API_BASE = "/api";
+
+async function api(url, options = {}) {
+    const headers = {
+        "Authorization": "Bearer " + token,
+        ...options.headers
+    };
+
+    if (!(options.body instanceof FormData) && options.body !== undefined) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    const response = await fetch(API_BASE + url, {
+        ...options,
+        headers
+    });
+
+    const text = await response.text();
+
+    let data = null;
+
+    try {
+        data = text ? JSON.parse(text) : null;
+    } catch {
+        data = text;
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data?.message ||
+            data?.error ||
+            (typeof data === "string" && data) ||
+            "Request failed. Please try again."
+        );
+    }
+
+    return data;
+}
+
+function showMessage(elementId, message, success) {
+    const element = document.getElementById(elementId);
+
+    element.textContent = message;
+    element.className = "message " +
+        (success ? "success-text" : "error-text");
+}
+
+function showAvatar(username, pictureUrl) {
+    const avatar = document.getElementById("avatar");
+
+    avatar.replaceChildren();
+
+    if (pictureUrl) {
+        const img = document.createElement("img");
+        img.src = pictureUrl;
+        img.alt = "Profile Picture";
+
+        img.onerror = () => {
+            avatar.textContent = username
+                ? username.charAt(0).toUpperCase()
+                : "U";
+        };
+
+        avatar.appendChild(img);
+    } else {
+        avatar.textContent = username
+            ? username.charAt(0).toUpperCase()
+            : "U";
+    }
+}
+
+// LOAD PROFILE
+async function loadProfile() {
+    try {
+        const user = await api("/users/profile");
+
+        document.getElementById("username").value =
+            user.username || "";
+
+        document.getElementById("bio").value =
+            user.bio || "";
+
+        document.getElementById("accountEmail").textContent =
+            user.email || myEmail;
+
+        showAvatar(user.username, user.profilePictureUrl);
+
+    } catch (error) {
+        showMessage(
+            "profileMessage",
+            error.message,
+            false
+        );
+    }
+}
+
+// SAVE USERNAME AND BIO
+document.getElementById("profileForm").addEventListener(
+    "submit",
+    async function(event) {
+        event.preventDefault();
+
+        const username =
+            document.getElementById("username").value.trim();
+
+        const bio =
+            document.getElementById("bio").value.trim();
+
+        if (!username) {
+            showMessage(
+                "profileMessage",
+                "Username cannot be empty.",
+                false
+            );
+            return;
+        }
+
+        try {
+            await api("/users/profile", {
+                method: "PUT",
+                body: JSON.stringify({ username })
+            });
+
+            await api("/users/profile/bio", {
+                method: "PUT",
+                body: JSON.stringify({ bio })
+            });
+
+            showMessage(
+                "profileMessage",
+                "Profile updated successfully!",
+                true
+            );
+
+            await loadProfile();
+
+        } catch (error) {
+            showMessage(
+                "profileMessage",
+                error.message,
+                false
+            );
+        }
+    }
+);
+
+// UPLOAD PROFILE PICTURE
+async function uploadPicture() {
+    const fileInput = document.getElementById("pictureFile");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        showMessage(
+            "pictureMessage",
+            "Please select an image first.",
+            false
+        );
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        showMessage(
+            "pictureMessage",
+            "Only JPG, PNG and WebP images are allowed.",
+            false
+        );
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        showMessage(
+            "pictureMessage",
+            "Image size must be 5 MB or less.",
+            false
+        );
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+        await api("/users/profile/upload-picture", {
+            method: "POST",
+            body: formData
+        });
+
+        showMessage(
+            "pictureMessage",
+            "Profile picture uploaded successfully!",
+            true
+        );
+
+        fileInput.value = "";
+        await loadProfile();
+
+    } catch (error) {
+        showMessage(
+            "pictureMessage",
+            error.message,
+            false
+        );
+    }
+}
+
+// CHANGE PASSWORD
+document.getElementById("passwordForm").addEventListener(
+    "submit",
+    async function(event) {
+        event.preventDefault();
+
+        const oldPassword =
+            document.getElementById("oldPassword").value;
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (newPassword !== confirmPassword) {
+            showMessage(
+                "passwordMessage",
+                "New password and confirmation do not match.",
+                false
+            );
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            showMessage(
+                "passwordMessage",
+                "New password must be at least 8 characters.",
+                false
+            );
+            return;
+        }
+
+        try {
+            await api("/users/change-password", {
+                method: "PUT",
+                body: JSON.stringify({
+                    oldPassword,
+                    newPassword
+                })
+            });
+
+            showMessage(
+                "passwordMessage",
+                "Password changed successfully!",
+                true
+            );
+
+            document.getElementById("passwordForm").reset();
+
+        } catch (error) {
+            showMessage(
+                "passwordMessage",
+                error.message,
+                false
+            );
+        }
+    }
+);
+
+function logout() {
+    sessionStorage.clear();
+    window.location.href = "login.html";
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

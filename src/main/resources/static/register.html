@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join SocialConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 18px;
+            background:
+                radial-gradient(circle at 10% 15%, #dbeafe 0, transparent 35%),
+                radial-gradient(circle at 90% 85%, #bfdbfe 0, transparent 35%),
+                #f1f5f9;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(15, 23, 42, .13);
+        }
+
+        .visual-panel {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            background: linear-gradient(145deg, #1d4ed8, #2563eb 55%, #38bdf8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-panel::before,
+        .visual-panel::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.09);
+        }
+
+        .visual-panel::before {
+            width: 330px;
+            height: 330px;
+            right: -130px;
+            top: -100px;
+        }
+
+        .visual-panel::after {
+            width: 260px;
+            height: 260px;
+            left: -120px;
+            bottom: -100px;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .brand span {
+            color: #bfdbfe;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 1;
+            max-width: 380px;
+        }
+
+        .visual-content h2 {
+            font-size: 39px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .visual-content p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #dbeafe;
+        }
+
+        .visual-footer {
+            position: relative;
+            z-index: 1;
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .form-panel {
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading h1 {
+            color: #0f172a;
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .field {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dbe3ef;
+            border-radius: 11px;
+            outline: none;
+            font-size: 14px;
+            color: #0f172a;
+            background: #f8fafc;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37,99,235,.10);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        .password-input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .strength {
+            display: flex;
+            gap: 5px;
+            margin-top: 9px;
+        }
+
+        .strength span {
+            height: 4px;
+            flex: 1;
+            background: #e2e8f0;
+            border-radius: 5px;
+            transition: .2s;
+        }
+
+        .strength-text {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(110deg, #1d4ed8, #2563eb);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(37,99,235,.2);
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37,99,235,.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 23px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 760px) {
+            .wrapper {
+                max-width: 470px;
+                grid-template-columns: 1fr;
+            }
+
+            .visual-panel {
+                min-height: 220px;
+                padding: 30px;
+            }
+
+            .visual-content {
+                margin-top: 35px;
+            }
+
+            .visual-content h2 {
+                font-size: 27px;
+            }
+
+            .visual-footer {
+                margin-top: 25px;
+            }
+
+            .form-panel {
+                padding: 35px 28px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .form-panel {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <section class="visual-panel">
+
+        <div class="brand">
+            Social<span>Connect</span>
+        </div>
+
+        <div class="visual-content">
+            <h2>Your community starts here.</h2>
+            <p>
+                Create your account and become part of a community
+                where people connect, share ideas and stay updated.
+            </p>
+        </div>
+
+        <div class="visual-footer">
+            © 2026 SocialConnect. All rights reserved.
+        </div>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="form-heading">
+            <h1>Create Account</h1>
+            <p>Fill in your details to get started.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Choose a username"
+                    required
+                    minlength="3"
+                    autocomplete="username">
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email">
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+
+                <div class="input-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        class="password-input"
+                        placeholder="Create a password"
+                        required
+                        minlength="6"
+                        autocomplete="new-password">
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword">
+                        Show
+                    </button>
+                </div>
+
+                <div class="strength">
+                    <span id="bar1"></span>
+                    <span id="bar2"></span>
+                    <span id="bar3"></span>
+                    <span id="bar4"></span>
+                </div>
+
+                <p class="strength-text" id="strengthText">
+                    Minimum 6 characters
+                </p>
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="registerButton">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Sign in</a>
+        </p>
+
+    </section>
+
+</div>
+
+<script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("registerButton");
+
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    // Show / Hide Password
+    togglePassword.addEventListener("click", function () {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+        togglePassword.textContent = isPassword ? "Hide" : "Show";
+    });
+
+    // Password Strength Indicator
+    passwordInput.addEventListener("input", function () {
+        const password = passwordInput.value;
+        let strength = 0;
+
+        if (password.length >= 6) strength++;
+        if (password.length >= 8) strength++;
+        if (/[A-Z]/.test(password) && /[a-z]/.test(password)) strength++;
+        if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) strength++;
+
+        const bars = [
+            document.getElementById("bar1"),
+            document.getElementById("bar2"),
+            document.getElementById("bar3"),
+            document.getElementById("bar4")
+        ];
+
+        const colors = ["#ef4444", "#f59e0b", "#3b82f6", "#16a34a"];
+
+        bars.forEach((bar, index) => {
+            bar.style.background =
+                index < strength ? colors[strength - 1] : "#e2e8f0";
+        });
+
+        const labels = [
+            "Minimum 6 characters",
+            "Weak password",
+            "Fair password",
+            "Good password",
+            "Strong password"
+        ];
+
+        document.getElementById("strengthText").textContent =
+            labels[strength];
+    });
+
+    // Registration
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = passwordInput.value;
+
+        if (username.length < 3) {
+            message.style.color = "#dc2626";
+            message.textContent = "Username must be at least 3 characters.";
+            return;
+        }
+
+        if (password.length < 6) {
+            message.style.color = "#dc2626";
+            message.textContent = "Password must be at least 6 characters.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Creating Account...";
+
+        message.style.color = "#64748b";
+        message.textContent = "Please wait while we create your account...";
+
+        try {
+            const response = await fetch("/api/users/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const responseText = await response.text();
+
+            let data = {};
+
+            if (responseText) {
+                try {
+                    data = JSON.parse(responseText);
+                } catch {
+                    data = { message: responseText };
+                }
+            }
+
+            if (response.ok) {
+                message.style.color = "#16a34a";
+                message.textContent =
+                    "Account created successfully! Redirecting to login...";
+
+                form.reset();
+
+                document.querySelectorAll(".strength span").forEach(bar => {
+                    bar.style.background = "#e2e8f0";
+                });
+
+                document.getElementById("strengthText").textContent =
+                    "Minimum 6 characters";
+
+                setTimeout(function () {
+                    window.location.href = "login.html";
+                }, 1500);
+
+            } else {
+                message.style.color = "#dc2626";
+
+                message.textContent =
+                    data.message ||
+                    data.error ||
+                    "Registration failed. HTTP " + response.status;
+            }
+
+        } catch (error) {
+            console.error("Registration Error:", error);
+
+            message.style.color = "#dc2626";
+            message.textContent =
+                "Connection error. Please check your server and try again.";
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Create Account →";
+        }
+    });
+</script>
+
+</body>
+</html>

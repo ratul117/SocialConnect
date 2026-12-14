@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect - Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2c68, #2563eb, #60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .orb-one {
+            width: 320px;
+            height: 320px;
+            background: #93c5fd55;
+            top: -100px;
+            right: -70px;
+        }
+
+        .orb-two {
+            width: 250px;
+            height: 250px;
+            background: #1d4ed855;
+            bottom: -80px;
+            left: -60px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 25px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 30px 90px #0f172a45;
+            position: relative;
+            z-index: 1;
+            animation: appear 0.7s ease;
+        }
+
+        .welcome-panel {
+            padding: 55px 45px;
+            background: linear-gradient(145deg, #1e40af, #2563eb, #60a5fa);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #bfdbfe;
+        }
+
+        .welcome-content {
+            margin: 55px 0;
+        }
+
+        .welcome-content .tag {
+            display: inline-block;
+            padding: 8px 13px;
+            background: #ffffff20;
+            border: 1px solid #ffffff40;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .welcome-content h1 {
+            font-size: 39px;
+            line-height: 1.25;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content p {
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .welcome-footer {
+            color: #dbeafe;
+            font-size: 12px;
+        }
+
+        .form-panel {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 35px;
+        }
+
+        .form-heading h2 {
+            color: #0f172a;
+            font-size: 30px;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .field {
+            margin-bottom: 21px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .field input {
+            width: 100%;
+            height: 50px;
+            border: 1px solid #dbe3ef;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 0 15px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .field input:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px #3b82f618;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 5px 0 25px;
+            gap: 10px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .remember input {
+            accent-color: #2563eb;
+        }
+
+        .form-options a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 51px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(120deg, #2563eb, #3b82f6);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px #2563eb30;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px #2563eb45;
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        .message {
+            min-height: 22px;
+            margin-top: 15px;
+            font-size: 12px;
+            text-align: center;
+            color: #dc2626;
+        }
+
+        .register-link {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .register-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 750px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .welcome-panel {
+                padding: 30px;
+                min-height: 250px;
+            }
+
+            .welcome-content {
+                margin: 35px 0;
+            }
+
+            .welcome-content h1 {
+                font-size: 29px;
+            }
+
+            .welcome-footer {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-panel {
+                padding: 32px 22px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <div class="login-wrapper">
+
+        <section class="welcome-panel">
+
+            <div class="brand">
+                Social<span>Connect.</span>
+            </div>
+
+            <div class="welcome-content">
+
+                <div class="tag">WELCOME BACK</div>
+
+                <h1>
+                    Your world.
+                    Your people.
+                    Your connections.
+                </h1>
+
+                <p>
+                    Sign in to reconnect with your community,
+                    discover new conversations and stay updated
+                    with everything happening around you.
+                </p>
+
+            </div>
+
+            <div class="welcome-footer">
+                Connect · Share · Discover · Grow
+            </div>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+                <h2>Sign In</h2>
+                <p>Enter your account details to continue.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="field">
+                    <label for="email">EMAIL ADDRESS</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="password">PASSWORD</label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="forgot-password.html">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                    id="loginButton"
+                >
+                    Sign In →
+                </button>
+
+                <p class="message" id="message"></p>
+
+            </form>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+            <a href="/" class="back-home">
+                ← Back to Homepage
+            </a>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
+
+        // SHOW / HIDE PASSWORD
+
+        document.getElementById("togglePassword")
+            .addEventListener("click", function () {
+
+                const passwordInput =
+                    document.getElementById("password");
+
+                if (passwordInput.type === "password") {
+                    passwordInput.type = "text";
+                    this.textContent = "Hide";
+                } else {
+                    passwordInput.type = "password";
+                    this.textContent = "Show";
+                }
+            });
+
+        // LOGIN API - BACKEND ENDPOINT UNCHANGED
+
+        loginForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            message.textContent = "";
+            message.style.color = "#dc2626";
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+
+            try {
+
+                const response = await fetch("/api/users/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                // Read response as text first.
+                // This supports both JSON and plain-text backend responses.
+                const responseText = await response.text();
+
+                let result = {};
+
+                try {
+                    result = responseText
+                        ? JSON.parse(responseText)
+                        : {};
+                } catch (parseError) {
+                    result = {
+                        message: responseText
+                    };
+                }
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Invalid email or password."
+                    );
+                }
+
+                // Validate successful login response
+                if (!result.token) {
+                    throw new Error(
+                        "Login response did not contain a token."
+                    );
+                }
+
+                // KEEP ORIGINAL SESSION STORAGE BEHAVIOUR
+                sessionStorage.setItem("token", result.token);
+                sessionStorage.setItem("email", result.email || email);
+
+                // REMEMBER EMAIL ONLY
+                if (document.getElementById("remember").checked) {
+                    localStorage.setItem("rememberedEmail", email);
+                } else {
+                    localStorage.removeItem("rememberedEmail");
+                }
+
+                message.style.color = "#16a34a";
+                message.textContent = "Login successful! Redirecting...";
+
+                window.location.href = "feed.html";
+
+            } catch (error) {
+
+                message.style.color = "#dc2626";
+                message.textContent =
+                    error.message || "Login failed. Please try again.";
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Sign In →";
+
+            }
+
+        });
+
+        // RESTORE REMEMBERED EMAIL
+
+        const rememberedEmail =
+            localStorage.getItem("rememberedEmail");
+
+        if (rememberedEmail) {
+            document.getElementById("email").value = rememberedEmail;
+            document.getElementById("remember").checked = true;
+        }
+
+    </script>
+
+</body>
+</html>
